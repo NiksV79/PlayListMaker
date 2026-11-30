@@ -120,10 +120,17 @@ class Player(val ctx: Context, val handler:Handler,val img: ImageView, val txt: 
             return
         }
         txt.text = ctx.getString(R.string.lpl_loading_text)
-        mediaPlayer.setDataSource(track.previewUrl)
         mediaPlayer.setOnPreparedListener { onPrepared() }
         mediaPlayer.setOnCompletionListener { onComplete() }
-        mediaPlayer.prepareAsync()
+
+        try {
+            mediaPlayer.setDataSource(track.previewUrl)
+            mediaPlayer.prepareAsync()
+        } catch (e: Exception) {
+            txt.text = ctx.getString(R.string.pl_мp_error, e.toString())
+            return
+        }
+
         img.setOnClickListener { toggle() }
     }
 
@@ -169,6 +176,7 @@ class Player(val ctx: Context, val handler:Handler,val img: ImageView, val txt: 
                 tick()
             }
             State.PAUSED -> {
+                handler.removeCallbacks(tick)
                 img.setImageResource(R.drawable.btn_play)
                 mediaPlayer.pause()
                 tick()
