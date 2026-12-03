@@ -1,5 +1,4 @@
 package com.example.playlistmaker.misc
-
 import android.content.Context
 import android.util.TypedValue
 import com.google.gson.Gson
