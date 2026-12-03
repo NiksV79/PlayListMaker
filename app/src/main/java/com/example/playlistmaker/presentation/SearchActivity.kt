@@ -43,7 +43,6 @@ class SearchActivity : AppCompatActivity() {
         const val ET_DEF = ""
         const val PLAYER_CLICK_INTERVAL = 1000L
         const val SEARCH_DELAY = 2000L
-        const val MAX_TRACKS_IN_HISTORY = 10
     }
 
     private val interactor by lazy { Creator.interactor(applicationContext as App) }

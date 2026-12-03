@@ -7,7 +7,6 @@ import com.example.playlistmaker.domain.SearchResult
 import com.example.playlistmaker.domain.Track
 import com.example.playlistmaker.domain.TracksRepository
 import com.example.playlistmaker.misc.Utils
-import com.example.playlistmaker.presentation.SearchActivity.Companion.MAX_TRACKS_IN_HISTORY
 
 data class TrackDTO  (
     val trackId: String, //ИД аудио трека
@@ -39,6 +38,10 @@ data class TrackDTO  (
 }
 
 class ITunesTracks(val prefs: SharedPreferences) : TracksRepository {
+    companion object {
+        const val MAX_TRACKS_IN_HISTORY = 10
+    }
+
     override fun search(term: String): SearchResult {
         val r = NetWork.search(term)
         var status: SearchResult.SearchResultStatus
