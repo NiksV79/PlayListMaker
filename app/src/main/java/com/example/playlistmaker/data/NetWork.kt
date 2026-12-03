@@ -17,15 +17,19 @@ object NetWork {
         val r = iTunesService.search(term).execute()
         if (r.body() != null) {
             val body = r.body()
-            return body!!.apply { code = r.code() }
+            return body!!.apply {
+                code = r.code()
+                isSuccessful = r.isSuccessful
+            }
         } else {
             return ITunesResponseSongs(0,emptyList()).apply { code = r.code() }
         }
     }
 }
 
-open class HttpResponse() {
+open class HttpResponse {
     var code: Int = 0
+    var isSuccessful: Boolean = false
 }
 
 object ITunesApiConfig {

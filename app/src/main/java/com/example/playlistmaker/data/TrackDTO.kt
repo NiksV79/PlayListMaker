@@ -35,19 +35,33 @@ data class TrackDTO  (
             this.previewUrl
             )
     }
+
+    companion object {
+        fun fromTrack(track:Track): TrackDTO {
+            return TrackDTO(
+                track.trackId,
+                track.trackName,
+                track.artistName,
+                track.trackTimeMillis,
+                track.artworkUrl100,
+                track.collectionName,
+                track.primaryGenreName,
+                track.releaseDate,
+                track.country,
+                track.previewUrl
+            )
+        }
+    }
 }
 
 class ITunesTracks(val prefs: SharedPreferences) : TracksRepository {
-    companion object {
-        const val MAX_TRACKS_IN_HISTORY = 10
-    }
 
     override fun search(term: String): SearchResult {
         val r = NetWork.search(term)
         var status: SearchResult.SearchResultStatus
         var tracks: List<Track>
 
-        if (r.code == 200) {
+        if (r.isSuccessful) {
             tracks = r.results.map { it.asTrack() }
             if (tracks.isNotEmpty()) {
                 status = SearchResult.SearchResultStatus.OK
@@ -62,32 +76,23 @@ class ITunesTracks(val prefs: SharedPreferences) : TracksRepository {
     }
 
     override fun history(): ArrayList<Track> {
-        val res = arrayListOf<Track>()
-
         val json = prefs.getString(AppPrefKeys.KEY_TRACKS_HISTORY, null)
-        if (!json.isNullOrEmpty()) {
-            res.addAll(Utils.gson.fromJson(json, Array<Track>::class.java))
+        val res = if (json.isNullOrEmpty()) {
+            arrayListOf()
+        }  else {
+            Utils.gson.fromJson(json, Array<TrackDTO>::class.java)
+                .map { it.asTrack() }
+                .toCollection(ArrayList())
         }
         return res
     }
 
     override fun historySave(tracks: ArrayList<Track>) {
-        val json = Utils.gson.toJson(tracks)
+        val tracksDTO = tracks.map { TrackDTO.fromTrack(it) }.toCollection(ArrayList())
+        val json = Utils.gson.toJson(tracksDTO)
         prefs.edit {
             putString(AppPrefKeys.KEY_TRACKS_HISTORY, json)
         }
-    }
-
-    override fun historyAdd(track:Track,tracks: ArrayList<Track>) {
-        val index = tracks.indexOf(track)
-        if (index != -1) {
-            tracks.removeAt(index)
-        }
-        tracks.add(0, track)
-        while (tracks.size > MAX_TRACKS_IN_HISTORY) {
-            tracks.removeAt(tracks.size - 1)
-        }
-        historySave(tracks)
     }
 
 }

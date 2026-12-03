@@ -19,6 +19,11 @@ data class Track (
     val country: String?, //Страна
     val previewUrl: String? //URL контента
 ) : Parcelable {
+
+    companion object {
+        const val MAX_TRACKS_IN_HISTORY = 10
+    }
+
     val artworkUrl512: String
         get() = artworkUrl100.replaceAfterLast('/',"512x512bb.jpg")
     val year: String?
@@ -33,7 +38,6 @@ interface TracksRepository {
     fun search(term:String) : SearchResult
     fun history():ArrayList<Track>
     fun historySave(tracks:ArrayList<Track>)
-    fun historyAdd(track:Track, tracks: ArrayList<Track>)
 }
 
 interface TracksInteractor {
@@ -55,9 +59,17 @@ class TracksInteractorImpl(val repo:TracksRepository) : TracksInteractor {
     )
     {
         executor.execute {
-            consumer.consume(repo.search(term))
+            var searchResult: SearchResult
+            try {
+                searchResult = repo.search(term)
+
+            } catch (e: Exception) {
+                searchResult = SearchResult(SearchResult.SearchResultStatus.ERROR,arrayListOf())
+            }
+            consumer.consume(searchResult)
         }
     }
+
     override fun history(): ArrayList<Track> {
         return repo.history()
     }
@@ -65,8 +77,17 @@ class TracksInteractorImpl(val repo:TracksRepository) : TracksInteractor {
     override fun historySave(tracks:ArrayList<Track>) {
         return repo.historySave(tracks)
     }
+
     override fun historyAdd(track:Track, tracks: ArrayList<Track>) {
-        return repo.historyAdd(track,tracks)
+        val index = tracks.indexOf(track)
+        if (index != -1) {
+            tracks.removeAt(index)
+        }
+        tracks.add(0, track)
+        while (tracks.size > Track.MAX_TRACKS_IN_HISTORY) {
+            tracks.removeAt(tracks.size - 1)
+        }
+        repo.historySave(tracks)
     }
 }
 

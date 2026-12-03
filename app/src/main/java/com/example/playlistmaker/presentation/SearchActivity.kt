@@ -94,6 +94,11 @@ class SearchActivity : AppCompatActivity() {
         state = States.START
     }
 
+    override fun onDestroy() {
+        handler.removeCallbacks(runSearch)
+        super.onDestroy()
+    }
+
     private fun initTracks() {
         recycler = binding.lsrTracks
         adapter.tracks = tracks
@@ -196,7 +201,7 @@ class SearchActivity : AppCompatActivity() {
 
     fun tracksHistoryClear() {
         tracksHistory.clear()
-        interactor.historySave(tracksHistory);
+        interactor.historySave(tracksHistory)
         checkState()
     }
 
@@ -246,6 +251,7 @@ class SearchActivity : AppCompatActivity() {
         }
 
         interactor.search(et.text.toString(),consumer)
+
         return true
     }
 
