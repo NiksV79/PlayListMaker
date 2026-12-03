@@ -1,4 +1,4 @@
-package com.example.playlistmaker.ui
+package com.example.playlistmaker.presentation
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity

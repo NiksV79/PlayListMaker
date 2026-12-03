@@ -1,4 +1,4 @@
-package com.example.playlistmaker.ui
+package com.example.playlistmaker.presentation
 
 import android.content.Context
 import android.media.MediaPlayer
@@ -17,12 +17,11 @@ import androidx.core.view.updatePadding
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import com.example.playlistmaker.R
-import com.example.playlistmaker.data.Entities
-import com.example.playlistmaker.data.Track
-import com.example.playlistmaker.data.toTrackTime
+import com.example.playlistmaker.domain.Entities
+import com.example.playlistmaker.domain.Track
+import com.example.playlistmaker.domain.toTrackTime
 import com.example.playlistmaker.databinding.ActivityPlayerBinding
 import com.example.playlistmaker.misc.Utils
-
 
 class PlayerActivity : AppCompatActivity() {
     private lateinit var binding: ActivityPlayerBinding
