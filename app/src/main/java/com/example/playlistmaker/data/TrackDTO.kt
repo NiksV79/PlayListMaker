@@ -119,7 +119,7 @@ class TracksControllerImpl : TracksController {
     }
 
     private fun searchReal(term: String): SearchResult {
-        val r = NetWork.search(term)
+        val r = Network.search(term)
         var status: SearchResult.SearchResultStatus
         var tracks: ArrayList<Track>
 

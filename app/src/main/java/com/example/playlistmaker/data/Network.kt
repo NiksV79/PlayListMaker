@@ -6,7 +6,7 @@ import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.GET
 import retrofit2.http.Query
 
-object NetWork {
+object Network {
     private val retrofit = Retrofit.Builder()
         .baseUrl(ITunesApiConfig.URL)
         .addConverterFactory(GsonConverterFactory.create())
@@ -36,7 +36,7 @@ open class HttpResponse {
 }
 
 object ITunesApiConfig {
-    const val URL = "https://itunes.apple.com"
+    const val URL = "https://itunes.apple.com/"
 }
 
 interface ITunesApi {
