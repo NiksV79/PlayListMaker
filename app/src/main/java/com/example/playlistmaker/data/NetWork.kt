@@ -22,7 +22,10 @@ object NetWork {
                 isSuccessful = r.isSuccessful
             }
         } else {
-            return ITunesResponseSongs(0,emptyList()).apply { code = r.code() }
+            return ITunesResponseSongs(0,emptyList()).apply {
+                code = r.code()
+                isSuccessful = r.isSuccessful
+            }
         }
     }
 }

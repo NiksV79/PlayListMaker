@@ -16,7 +16,7 @@ class SettingsViewModel(val app: App) : ViewModel() {
     private val interactorSharing by lazy { Creator.interactorSharing(app) }
     private val interactorSettings by lazy { Creator.interactorSettings(app) }
 
-    private val _isDarkTheme = MutableLiveData<Boolean>(interactorSettings.isDarkTheme())
+    private val _isDarkTheme = MutableLiveData(interactorSettings.isDarkTheme())
 
     val isDarkTheme:LiveData<Boolean>
         get() = _isDarkTheme
