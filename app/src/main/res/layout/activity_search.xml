@@ -9,7 +9,7 @@
 
     <!-- Заголовок страницы -->
     <LinearLayout
-        android:id="@+id/lsr_back"
+        android:id="@+id/sr_back"
         style="@style/lays_back">
 
         <ImageView
@@ -23,8 +23,8 @@
     </LinearLayout>
 
     <EditText
-        android:id="@+id/lsr_edittext"
-        style="@style/lsr_edittext"
+        android:id="@+id/sr_edit_text"
+        style="@style/sr_edittext"
         android:layout_width="match_parent"
         android:hint="@string/text_search"
         android:inputType="text"
@@ -39,33 +39,33 @@
         android:orientation="vertical">
 
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/lsr_list"
+            android:id="@+id/sr_list"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             tools:visibility="invisible">
 
             <TextView
-                android:id="@+id/lsr_history_text"
-                style="@style/lsr_nodata"
+                android:id="@+id/sr_history_text"
+                style="@style/sr_nodata"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/lsr_history_text"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/lsr_tracks"
+                android:id="@+id/sr_tracks"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 app:layout_constrainedHeight="true"
-                app:layout_constraintBottom_toTopOf="@+id/lsr_history_clear_btn"
-                app:layout_constraintTop_toBottomOf="@+id/lsr_history_text"
+                app:layout_constraintBottom_toTopOf="@+id/sr_history_clear_btn"
+                app:layout_constraintTop_toBottomOf="@+id/sr_history_text"
                 tools:itemCount="3"
                 tools:listitem="@layout/track_view" />
 
             <Button
-                android:id="@+id/lsr_history_clear_btn"
-                style="@style/lsr_black_btn"
+                android:id="@+id/sr_history_clear_btn"
+                style="@style/sr_black_btn"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
@@ -73,12 +73,12 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/lsr_tracks" />
+                app:layout_constraintTop_toBottomOf="@+id/sr_tracks" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <FrameLayout
-            android:id="@+id/lsr_nodata"
+            android:id="@+id/sr_nodata"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_gravity="center_vertical"
@@ -91,13 +91,13 @@
                 android:orientation="vertical">
 
                 <ImageView
-                    android:id="@+id/lsr_nodata_img"
-                    style="@style/lsr_nodata_img"
+                    android:id="@+id/sr_nodata_img"
+                    style="@style/sr_nodata_img"
                     android:contentDescription="@string/lsr_nodata"
                     app:srcCompat="@drawable/ic_nodata" />
 
                 <TextView
-                    style="@style/lsr_nodata"
+                    style="@style/sr_nodata"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/lsr_nodata" />
@@ -105,7 +105,7 @@
         </FrameLayout>
 
         <FrameLayout
-            android:id="@+id/lsr_nowifi"
+            android:id="@+id/sr_nowifi"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical"
@@ -118,22 +118,22 @@
                 android:orientation="vertical">
 
                 <ImageView
-                    android:id="@+id/lsr_nowifi_img"
-                    style="@style/lsr_nodata_img"
+                    android:id="@+id/sr_nowifi_img"
+                    style="@style/sr_nodata_img"
                     android:layout_marginBottom="16dp"
                     android:contentDescription="@string/lsr_nowifi"
                     android:scaleType="center"
                     app:srcCompat="@drawable/ic_nowifi" />
 
                 <TextView
-                    style="@style/lsr_nodata"
+                    style="@style/sr_nodata"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/lsr_nowifi" />
 
                 <Button
-                    android:id="@+id/lsr_nowifi_btn"
-                    style="@style/lsr_black_btn"
+                    android:id="@+id/sr_nowifi_btn"
+                    style="@style/sr_black_btn"
                     android:layout_height="wrap_content"
                     android:layout_width="wrap_content"
                     android:text="@string/text_update" />
@@ -141,14 +141,14 @@
         </FrameLayout>
 
         <FrameLayout
-            android:id="@+id/lsr_waiting"
+            android:id="@+id/sr_waiting"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical"
             tools:visibility="visible">
 
             <ProgressBar
-                style="@style/lsr_waiting"
+                style="@style/sr_waiting"
                 android:layout_gravity="center"
                 android:visibility="visible" />
         </FrameLayout>
