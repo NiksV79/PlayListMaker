@@ -30,10 +30,10 @@
     </style>
 
     <!-- Layout: Main / Главное окно-->
-    <style name = "lay_main_bg">
+    <style name = "mn_bg">
         <item name = "android:background">@color/lay_main_bg</item>
     </style>
-    <style name = "lay_main_head">
+    <style name = "mn_head">
         <item name = "android:layout_height">48dp</item>
         <item name = "android:padding">12dp</item>
         <item name = "android:textColor">@color/lmn_head</item>
@@ -41,13 +41,13 @@
         <item name = "android:fontFamily">@font/ys_display_medium</item>
         <item name = "android:textFontWeight">500</item>
     </style>
-    <style name = "lay_main_panel">
+    <style name = "mn_panel">
         <item name = "android:layout_marginTop">16dp</item>
         <item name = "android:layout_marginBottom">16dp</item>
         <item name = "android:layout_marginStart">16dp</item>
         <item name = "android:layout_marginEnd">16dp</item>
     </style>
-    <style name = "lay_main_btn">
+    <style name = "mn_btn">
         <item name = "android:layout_marginTop">8dp</item>
         <item name = "android:layout_marginBottom">8dp</item>
         <item name = "android:backgroundTint">@color/white</item>
@@ -64,7 +64,7 @@
     </style>
 
     <!-- Layout: Settings / Настройки -->
-    <style name = "lst_theme">
+    <style name = "st_theme">
         <item name = "android:layout_height">61dp</item>
         <item name = "android:layout_marginStart">16dp</item>
         <item name = "android:layout_marginEnd">6dp</item>
@@ -75,9 +75,8 @@
         <item name = "android:textColor">@color/text</item>
         <item name = "trackTint">@color/lst_theme_track</item>
         <item name = "thumbTint">@color/lst_theme_thumb</item>
-
     </style>
-    <style name = "lst_text">
+    <style name = "st_text">
         <item name = "android:layout_height">61dp</item>
         <item name = "android:layout_marginStart">16dp</item>
         <item name = "android:layout_marginEnd">20dp</item>
@@ -89,7 +88,7 @@
     </style>
 
     <!-- Layout: Search / Поиск -->
-    <style name = "lsr_edittext">
+    <style name = "sr_edittext">
         <item name = "android:layout_height">52dp</item>
         <item name = "android:layout_marginStart">16dp</item>
         <item name = "android:layout_marginEnd">16dp</item>
@@ -110,7 +109,7 @@
         <item name = "android:gravity">center_vertical</item>
         <item name = "android:textColor">@color/lsr_edit_text</item>
     </style>
-    <style name = "lsr_nodata">
+    <style name = "sr_nodata">
         <item name = "android:textSize">19sp</item>
         <item name = "android:fontFamily">@font/ys_display_medium</item>
         <item name = "android:textFontWeight">400</item>
@@ -118,7 +117,7 @@
         <item name = "android:gravity">center</item>
         <item name = "android:textColor">@color/text</item>
     </style>
-    <style name = "lsr_nodata_img">
+    <style name = "sr_nodata_img">
         <item name = "android:layout_height">wrap_content</item>
         <item name = "android:layout_width">wrap_content</item>
         <item name = "android:layout_gravity">center_horizontal</item>
@@ -126,7 +125,7 @@
         <item name = "android:scaleType">center</item>
         <item name = "android:layout_marginBottom">16dp</item>
     </style>
-    <style name = "lsr_black_btn">
+    <style name = "sr_black_btn">
         <item name = "android:layout_gravity">center_horizontal</item>
         <item name = "android:layout_marginTop">24dp</item>
         <item name = "android:foreground">?attr/selectableItemBackground</item>
@@ -138,7 +137,7 @@
         <item name = "android:textFontWeight">500</item>
         <item name = "cornerRadius">16dp</item>
     </style>
-    <style name = "lsr_waiting">
+    <style name = "sr_waiting">
         <item name = "android:layout_height">44dp</item>
         <item name = "android:layout_width">44dp</item>
         <item name = "android:indeterminateTint">@color/blue</item>
@@ -296,6 +295,4 @@
         <item name = "android:fontFamily">@font/ys_display_regular</item>
         <item name = "android:textFontWeight">400</item>
     </style>
-
-
 </resources>

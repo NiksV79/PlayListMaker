@@ -8,16 +8,16 @@
     <!-- Заголовок страницы -->
     <LinearLayout
         style = "@style/lays_back"
-        android:id="@+id/lst_layout_back">
+        android:id="@+id/st_Back">
 
         <ImageView
             style = "@style/lays_back_img"
-            android:contentDescription="@string/lst_head"
+            android:contentDescription="@string/st_head"
             app:srcCompat="@drawable/ic_back" />
 
         <TextView
             style = "@style/lays_back_text"
-            android:text="@string/lst_head"/>
+            android:text="@string/st_head"/>
     </LinearLayout>
 
     <ScrollView
@@ -31,32 +31,31 @@
 
             <!-- Темная тема -->
             <com.google.android.material.switchmaterial.SwitchMaterial
-                android:id="@+id/lst_theme"
-                style = "@style/lst_theme"
+                android:id="@+id/st_theme"
+                style = "@style/st_theme"
                 android:layout_width="match_parent"
-                android:text = "@string/lst_op_darktheme"/>
+                android:text = "@string/st_theme_dark"/>
 
             <TextView
-                style = "@style/lst_text"
-                android:id="@+id/lst_op_share"
+                style = "@style/st_text"
+                android:id="@+id/st_share_app"
                 android:layout_width="match_parent"
-                android:text="@string/lst_op_share"
+                android:text="@string/st_share_app"
                 app:drawableEndCompat="@drawable/ic_share"/>
 
             <TextView
-                style = "@style/lst_text"
-                android:id="@+id/lay_settings_op_support"
+                style = "@style/st_text"
+                android:id="@+id/st_mail_support"
                 android:layout_width="match_parent"
-                android:text="@string/lst_op_support"
+                android:text="@string/st_mail_support"
                 app:drawableEndCompat="@drawable/ic_support"/>
 
             <TextView
-                style = "@style/lst_text"
-                android:id="@+id/lst_op_user_agreement"
+                style = "@style/st_text"
+                android:id="@+id/st_open_terms"
                 android:layout_width="match_parent"
-                android:text="@string/lst_op_user_agreement"
+                android:text="@string/st_open_terms"
                 app:drawableEndCompat="@drawable/ic_arrow_forward"/>
-
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

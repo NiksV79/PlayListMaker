@@ -10,16 +10,16 @@
     <string name="text_content">Контент</string>
 
     <!-- Lay settings -->
-    <string name="lst_head">Настройки</string>
-    <string name="lst_op_share">Поделиться приложением</string>
-    <string name="lst_op_support">Написать в поддержку</string>
-    <string name="lst_op_user_agreement">Пользовательское соглашение</string>
-    <string name="lst_op_darktheme">Темная тема</string>
-    <string name="lst_op_share_weblink">"https://practicum.yandex.ru/android-developer/"</string>
-    <string name="lst_op_support_email_sender">"nkt1c@list.ru"</string>
-    <string name="lst_op_support_email_subject">"Сообщение разработчикам и разработчицам приложения Playlist Maker"</string>
-    <string name="lst_op_support_email_text">"Спасибо разработчикам и разработчицам за крутое приложение!"</string>
-    <string name="lst_op_user_agreement_weblink">"https://yandex.ru/legal/practicum_offer/ru/"</string>
+    <string name="st_head">Настройки</string>
+    <string name="st_theme_dark">Темная тема</string>
+    <string name="st_share_app">Поделиться приложением</string>
+    <string name="st_share_app_weblink">"https://practicum.yandex.ru/android-developer/"</string>
+    <string name="st_mail_support">Написать в поддержку</string>
+    <string name="st_mail_support_sender">"nkt1c@list.ru"</string>
+    <string name="st_mail_support_subject">"Сообщение разработчикам и разработчицам приложения Playlist Maker"</string>
+    <string name="st_mail_support_text">"Спасибо разработчикам и разработчицам за крутое приложение!"</string>
+    <string name="st_open_terms">Пользовательское соглашение</string>
+    <string name="st_open_terms_weblink">"https://yandex.ru/legal/practicum_offer/ru/"</string>
 
     <!-- Lay search -->
     <string name="lsr_nodata">Ничего не нашлось</string>
@@ -35,6 +35,6 @@
     <string name="lpl_country">Страна</string>
     <string name="lpl_loading_text">Загрузка</string>
     <string name="lpl_nodata">Нет доступного контента</string>
-    <string name="pl_мp_error">Ошибка контента %1$s</string>
+    <string name="pl_mp_error">Ошибка контента %1$s</string>
 
 </resources>
