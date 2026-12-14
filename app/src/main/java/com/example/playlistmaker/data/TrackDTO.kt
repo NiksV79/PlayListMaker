@@ -3,11 +3,12 @@ package com.example.playlistmaker.data
 import android.content.SharedPreferences
 import android.util.Log
 import androidx.core.content.edit
-import com.example.playlistmaker.domain.HistoryController
+import com.example.playlistmaker.domain.HistoryUseCase
 import com.example.playlistmaker.domain.SearchResult
 import com.example.playlistmaker.domain.Track
-import com.example.playlistmaker.domain.TracksController
+import com.example.playlistmaker.domain.TracksUseCase
 import com.example.playlistmaker.misc.Utils
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -58,7 +59,7 @@ data class TrackDTO  (
 }
 
 
-class HistoryControllerImpl(val prefs: SharedPreferences) : HistoryController {
+class HistoryController(val prefs: SharedPreferences) : HistoryUseCase {
 
     override fun history(): ArrayList<Track> {
         val json = prefs.getString(PrefsKeys.KEY_TRACKS_HISTORY, null)
@@ -90,9 +91,12 @@ class HistoryControllerImpl(val prefs: SharedPreferences) : HistoryController {
         val tracks = history()
 
         val index = tracks.indexOf(track)
-        if (index != -1) {
+        if (index == 0)
+            return
+        else if (index != -1) {
             tracks.removeAt(index)
         }
+
         tracks.add(0, track)
         while (tracks.size > MAX_TRACKS_IN_HISTORY) {
             tracks.removeAt(tracks.size - 1)
@@ -105,13 +109,16 @@ class HistoryControllerImpl(val prefs: SharedPreferences) : HistoryController {
     }
 }
 
-class TracksControllerImpl : TracksController {
+class TracksController : TracksUseCase {
+
     override suspend fun search(term: String): SearchResult {
         val r: SearchResult = try {
             withContext(Dispatchers.IO) {
                 searchReal(term)
             }
-        } catch (e: Exception) {
+        }
+        catch (e: CancellationException) { throw e }
+        catch (e: Exception) {
             Log.e(TAG,"search() $e")
             SearchResult(SearchResult.SearchResultStatus.ERROR, ArrayList())
         }

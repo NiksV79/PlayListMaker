@@ -29,11 +29,11 @@ class SearchResult(val status:SearchResultStatus,val tracks:ArrayList<Track>) {
     enum class SearchResultStatus { OK, NODATA, ERROR }
 }
 
-interface TracksController {
+interface TracksUseCase {
     suspend fun search(term:String) : SearchResult
 }
 
-interface HistoryController {
+interface HistoryUseCase {
     fun history(): ArrayList<Track>
     fun save(tracks: ArrayList<Track>)
     fun clear()

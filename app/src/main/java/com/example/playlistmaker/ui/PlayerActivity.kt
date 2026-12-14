@@ -111,6 +111,8 @@ class PlayerViewModel(val app: App) : ViewModel() {
     }
 
     private fun onComplete() {
+        stopTicker()
+
         mediaPlayer.seekTo(0)
         _state.value = _state.value?.copy(
             state = States.PREPARED,
@@ -126,10 +128,13 @@ class PlayerViewModel(val app: App) : ViewModel() {
     }
 
     private fun startTicker() {
+        val currentState = _state.value ?: return
+
         tickerJob?.cancel()
         tickerJob = viewModelScope.launch {
             while (isActive) {
-                _state.value = _state.value?.copy(text = mediaPlayer.trackTime())
+                val txt = mediaPlayer.trackTime()
+                if (currentState.text != txt) { _state.value = currentState.copy(text = txt) }
                 delay(TICK_INTERVAL)
             }
         }

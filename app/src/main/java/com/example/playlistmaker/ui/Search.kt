@@ -32,6 +32,7 @@ import com.example.playlistmaker.domain.SearchResult
 import com.example.playlistmaker.misc.Utils
 import com.example.playlistmaker.misc.activateEdgeToEdge
 import com.example.playlistmaker.misc.isTouchInDrawableEnd
+import com.example.playlistmaker.ui.SearchViewModel.States
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -49,24 +50,29 @@ class SearchViewModel(val app: App) : ViewModel() {
     private val _state = MutableLiveData(State())
     val state: LiveData<State> get() = _state
 
-    private val historyController by lazy { Creator.historyController(app) }
-    private val tracksController by lazy { Creator.tracksController() }
+    private val historyUseCase by lazy { Creator.historyUseCase(app) }
+    private val tracksUseCase by lazy { Creator.tracksUseCase() }
     private val navigation by lazy { Creator.navigation(app) }
 
     private var searchJob: Job? = null
     private var isPlayerReady = true
 
-    fun refresh() { doSearch() }
-    fun termChanged(s:String) { doSearch(s) }
+    fun refresh(useDelay: Boolean = true) { doSearch(null,null,useDelay) }
+    fun termChanged(s:String) {
+        if (_state.value?.term == s) return
+        doSearch(s) }
     fun termClear() { termChanged("") }
-    fun termFocused(focusedNew:Boolean) { doSearch(null,focusedNew) }
+    fun termFocused(focusedNew:Boolean) {
+        if (_state.value?.focused  == focusedNew) return
+        doSearch(null,focusedNew)
+    }
 
     fun clearHistory() {
-        historyController.clear()
+        historyUseCase.clear()
         doSearch()
     }
 
-    private fun doSearch(termNew:String? = null,focusedNew: Boolean? = null) {
+    private fun doSearch(termNew:String? = null, focusedNew: Boolean? = null, useDelay: Boolean = true) {
         if (_state.value == null)  return
 
         searchJob?.cancel()
@@ -81,36 +87,21 @@ class SearchViewModel(val app: App) : ViewModel() {
             stateNew = States.WAIT
         } else {
             if (focusedNewReal) {
-                tracks.addAll(historyController.history())
+                tracks.addAll(historyUseCase.history())
             }
             stateNew = if(tracks.isNotEmpty()) States.HISTORY else States.LIST
         }
 
         _state.value = State(stateNew,termNewReal,focusedNewReal,tracks)
+        val delay = if (useDelay) SEARCH_DELAY else 0
         if (_state.value?.state == States.WAIT) {
             searchJob = viewModelScope.launch {
-                delay(SEARCH_DELAY)
-                val tcState = tracksController.search(termNewReal)
+                delay(delay)
+                val tcState = tracksUseCase.search(termNewReal)
                 if (_state.value?.term == termNewReal) {
                     onSearch(tcState)
                 }
             }
-        }
-    }
-
-    fun openPlayer(track:Track) {
-        if (!isPlayerReady) return
-        val currentState = _state.value ?: return
-
-        isPlayerReady = false
-
-        if (currentState.state != States.HISTORY) {
-            historyController.add(track)
-        }
-        navigation.player(track)
-        viewModelScope.launch {
-            delay(PLAYER_CLICK_INTERVAL)
-            isPlayerReady = true
         }
     }
 
@@ -124,6 +115,19 @@ class SearchViewModel(val app: App) : ViewModel() {
         }
 
         _state.value = currentState.copy(state = newState, tracks = tcState.tracks)
+    }
+
+    fun openPlayer(track:Track) {
+        if (!isPlayerReady) return
+
+        isPlayerReady = false
+        navigation.player(track)
+        historyUseCase.add(track)
+
+        viewModelScope.launch {
+            delay(PLAYER_CLICK_INTERVAL)
+            isPlayerReady = true
+        }
     }
 
     companion object {
@@ -156,10 +160,16 @@ class SearchActivity : AppCompatActivity() {
         binding.srTracks.adapter = adapter
 
         binding.srBack.setOnClickListener { finish() }
-        binding.srNowifiBtn.setOnClickListener { vm.refresh() }
+        binding.srNowifiBtn.setOnClickListener { vm.refresh(false) }
         binding.srHistoryClearBtn.setOnClickListener { vm.clearHistory() }
 
         vm.state.observe(this) { state -> onChanges(state) }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // При возврате с плейера история могла измениться
+        if (vm.state.value?.state == States.HISTORY) { vm.refresh() }
     }
 
     private fun initEditText() {
@@ -197,11 +207,11 @@ class SearchActivity : AppCompatActivity() {
         adapter.update(state.tracks)
 
         when (state.state) {
-            SearchViewModel.States.WAIT -> binding.enableLay(binding.srWaiting,false)
-            SearchViewModel.States.LIST -> binding.enableLay(binding.srList,false)
-            SearchViewModel.States.HISTORY -> binding.enableLay(binding.srList,true)
-            SearchViewModel.States.NODATA -> binding.enableLay(binding.srNodata,false)
-            SearchViewModel.States.NOWIFI -> binding.enableLay(binding.srNowifi,false)
+            States.WAIT -> binding.enableLay(binding.srWaiting,false)
+            States.LIST -> binding.enableLay(binding.srList,false)
+            States.HISTORY -> binding.enableLay(binding.srList,true)
+            States.NODATA -> binding.enableLay(binding.srNodata,false)
+            States.NOWIFI -> binding.enableLay(binding.srNowifi,false)
         }
     }
 
@@ -277,6 +287,5 @@ class TracksAdapter(val onClick: ((Track)->Unit)) : RecyclerView.Adapter<TracksV
     override fun getItemCount(): Int {
         return tracks.size
     }
-
 }
 
