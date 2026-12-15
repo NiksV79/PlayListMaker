@@ -1,6 +1,5 @@
 package com.example.playlistmaker.utils
 
-import android.R
 import android.content.Context
 import android.util.TypedValue
 import android.view.MotionEvent
