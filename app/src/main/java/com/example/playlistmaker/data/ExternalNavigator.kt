@@ -7,7 +7,6 @@ import com.example.playlistmaker.domain.Mail
 import com.example.playlistmaker.domain.ShareAppLink
 
 class ExternalNavigator(val app: Context) {
-
     fun share(link: ShareAppLink) {
         val intent = Intent(Intent.ACTION_SEND)
         intent.putExtra(Intent.EXTRA_TEXT,link.link)

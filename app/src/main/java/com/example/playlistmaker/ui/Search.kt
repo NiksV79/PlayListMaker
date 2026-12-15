@@ -12,32 +12,38 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
-import com.example.playlistmaker.App
-import com.example.playlistmaker.creator.Creator
 import com.example.playlistmaker.R
 import com.example.playlistmaker.domain.Track
 import com.example.playlistmaker.domain.toTrackTime
 import com.example.playlistmaker.databinding.ActivitySearchBinding
+import com.example.playlistmaker.domain.HistoryUseCase
+import com.example.playlistmaker.domain.Navigation
 import com.example.playlistmaker.domain.SearchResult
-import com.example.playlistmaker.misc.Utils
-import com.example.playlistmaker.misc.activateEdgeToEdge
-import com.example.playlistmaker.misc.isTouchInDrawableEnd
+import com.example.playlistmaker.domain.TracksUseCase
+import com.example.playlistmaker.utils.activateEdgeToEdge
+import com.example.playlistmaker.utils.dpToPx
+import com.example.playlistmaker.utils.isTouchInDrawableEnd
 import com.example.playlistmaker.ui.SearchViewModel.States
+import com.example.playlistmaker.utils.showDrawableEnd
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
-class SearchViewModel(val app: App) : ViewModel() {
+class SearchViewModel(
+    private val historyUseCase: HistoryUseCase,
+    private val tracksUseCase: TracksUseCase,
+    private val navigation: Navigation
+) : ViewModel() {
 
     enum class States { WAIT, LIST, HISTORY, NODATA, NOWIFI }
 
@@ -49,10 +55,6 @@ class SearchViewModel(val app: App) : ViewModel() {
 
     private val _state = MutableLiveData(State())
     val state: LiveData<State> get() = _state
-
-    private val historyUseCase by lazy { Creator.historyUseCase(app) }
-    private val tracksUseCase by lazy { Creator.tracksUseCase() }
-    private val navigation by lazy { Creator.navigation(app) }
 
     private var searchJob: Job? = null
     private var isPlayerReady = true
@@ -133,18 +135,11 @@ class SearchViewModel(val app: App) : ViewModel() {
     companion object {
         const val PLAYER_CLICK_INTERVAL = 1000L
         const val SEARCH_DELAY = 2000L
-
-        fun factory(app: App) = object : ViewModelProvider.Factory {
-            @Suppress("UNCHECKED_CAST")
-            override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                return SearchViewModel(app) as T
-            }
-        }
     }
 }
 
 class SearchActivity : AppCompatActivity() {
-    private val vm: SearchViewModel by viewModels { SearchViewModel.factory(application as App) }
+    private val vm: SearchViewModel by viewModel()
     private lateinit var binding: ActivitySearchBinding
     private lateinit var et: EditText
     private val adapter = TracksAdapter { track -> vm.openPlayer(track) }
@@ -174,15 +169,8 @@ class SearchActivity : AppCompatActivity() {
 
     private fun initEditText() {
         et = binding.srEditText
-        val tw = object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                vm.termChanged(s?.toString() ?: "")
-            }
-            override fun afterTextChanged(s: Editable?) {}
-        }
+        et.doAfterTextChanged { s -> vm.termChanged(s?.toString().orEmpty()) }
         et.setOnTouchListener { _, event -> etOnTouch(event) }
-        et.addTextChangedListener(tw)
         et.setOnFocusChangeListener { _, hasFocus -> vm.termFocused(hasFocus) }
     }
 
@@ -203,6 +191,8 @@ class SearchActivity : AppCompatActivity() {
     private fun onChanges(state:SearchViewModel.State) {
         Log.d(TAG,"onChanges() $state")
         if (et.text.toString() != state.term) et.setText(state.term)
+
+        et.showDrawableEnd(et.text.isNotEmpty(),R.drawable.ic_search14,R.drawable.ic_clear)
 
         adapter.update(state.tracks)
 
@@ -243,7 +233,7 @@ class TracksViewHolder(
     var artworkUrl100CornerRadius: Int = 0
 
     init {
-        artworkUrl100CornerRadius = Utils.dpToPx(itemView.context, 4F)
+        artworkUrl100CornerRadius = itemView.context.dpToPx(4F)
         itemView.setOnClickListener { onClickInner() }
     }
 

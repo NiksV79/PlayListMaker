@@ -6,12 +6,10 @@ import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
@@ -21,12 +19,13 @@ import com.example.playlistmaker.domain.Entities
 import com.example.playlistmaker.domain.Track
 import com.example.playlistmaker.domain.toTrackTime
 import com.example.playlistmaker.databinding.ActivityPlayerBinding
-import com.example.playlistmaker.misc.Utils
-import com.example.playlistmaker.misc.activateEdgeToEdge
+import com.example.playlistmaker.utils.activateEdgeToEdge
+import com.example.playlistmaker.utils.dpToPx
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class PlayerViewModel(val app: App) : ViewModel() {
 
@@ -147,22 +146,15 @@ class PlayerViewModel(val app: App) : ViewModel() {
 
     companion object {
         const val TICK_INTERVAL = 250L
-        fun factory(app: App) = object : ViewModelProvider.Factory {
-            @Suppress("UNCHECKED_CAST")
-            override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                return PlayerViewModel(app) as T
-            }
-        }
     }
 }
 
 class PlayerActivity : AppCompatActivity() {
-    private val vm: PlayerViewModel by viewModels { PlayerViewModel.factory(application as App) }
+    private val vm: PlayerViewModel by viewModel()
     private lateinit var binding: ActivityPlayerBinding
     lateinit var img: ImageView
 
     var cState: PlayerViewModel.State? = null
-    var artworkUrl512CornerRadius:Int = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -178,8 +170,6 @@ class PlayerActivity : AppCompatActivity() {
             intent.getParcelableExtra(Entities.TRACK)!!
         }
         vm.setTrack(track)
-
-        artworkUrl512CornerRadius = Utils.dpToPx(this,16F)
 
         binding.lplBack.setOnClickListener { finish() }
 
@@ -241,6 +231,8 @@ class PlayerActivity : AppCompatActivity() {
         binding.lplYear.setOrHide(track.year,binding.lplYearCaption)
         binding.lplPrimaryGenreName.setOrHide(track.primaryGenreName,binding.lplPrimaryGenreNameCaption)
         binding.lplCountry.setOrHide(track.country,binding.lplCountryCaption)
+
+        val artworkUrl512CornerRadius = this.dpToPx(16F)
 
         Glide.with(this).
         load(track.artworkUrl512).

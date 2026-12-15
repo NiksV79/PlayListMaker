@@ -1,12 +1,11 @@
 package com.example.playlistmaker.data
 
+import android.content.SharedPreferences
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.edit
-import com.example.playlistmaker.App
 import com.example.playlistmaker.domain.SettingsInteractor
 
-class ThemeController(val app:App) : SettingsInteractor {
-    val prefs = app.prefs
+class ThemeController(val prefs: SharedPreferences) : SettingsInteractor {
 
     override fun isDarkTheme(): Boolean {
         return prefs.getBoolean(PrefsKeys.KEY_DARKTHEME, false)
@@ -24,7 +23,6 @@ class ThemeController(val app:App) : SettingsInteractor {
         val mode = if (isDarkTheme) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
         AppCompatDelegate.setDefaultNightMode(mode)
     }
-
 }
 
 

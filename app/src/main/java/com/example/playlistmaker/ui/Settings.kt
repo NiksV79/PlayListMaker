@@ -1,21 +1,21 @@
 package com.example.playlistmaker.ui
 
 import android.os.Bundle
-import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
-import com.example.playlistmaker.App
-import com.example.playlistmaker.creator.Creator
 import com.example.playlistmaker.databinding.ActivitySettingsBinding
-import com.example.playlistmaker.misc.activateEdgeToEdge
+import com.example.playlistmaker.domain.SettingsInteractor
+import com.example.playlistmaker.domain.SharingInteractor
+import com.example.playlistmaker.utils.activateEdgeToEdge
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
-class SettingsViewModel(val app: App) : ViewModel() {
-    private val interactorSharing by lazy { Creator.interactorSharing(app) }
-    private val interactorSettings by lazy { Creator.interactorSettings(app) }
-
+class SettingsViewModel(
+    private val interactorSettings: SettingsInteractor,
+    private val interactorSharing: SharingInteractor
+    ) : ViewModel()
+{
     private val _isDarkTheme = MutableLiveData(interactorSettings.isDarkTheme())
 
     val isDarkTheme:LiveData<Boolean>
@@ -31,20 +31,11 @@ class SettingsViewModel(val app: App) : ViewModel() {
         _isDarkTheme.value = isDarkThemeNew
         interactorSettings.setTheme(isDarkThemeNew)
     }
-
-    companion object {
-        fun factory(app: App) = object : ViewModelProvider.Factory {
-            @Suppress("UNCHECKED_CAST")
-            override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                return SettingsViewModel(app) as T
-            }
-        }
-    }
 }
 
 class SettingsActivity : AppCompatActivity() {
     private lateinit var binding: ActivitySettingsBinding
-    private val vm: SettingsViewModel by viewModels { SettingsViewModel.factory(application as App) }
+    private val vm: SettingsViewModel by viewModel()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

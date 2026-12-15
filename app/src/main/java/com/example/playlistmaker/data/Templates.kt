@@ -5,15 +5,15 @@ import com.example.playlistmaker.R
 import com.example.playlistmaker.domain.Mail
 import com.example.playlistmaker.domain.ShareAppLink
 
-object Templates {
-    fun ShareAppLink(app: App): ShareAppLink {
+class Templates(val app: App) {
+    fun ShareAppLink(): ShareAppLink {
         val link = ShareAppLink(
             app.getString(R.string.st_share_app_weblink),
             app.getString(R.string.st_share_app))
         return link
     }
 
-    fun mailSupport(app: App): Mail {
+    fun mailSupport(): Mail {
         val mail = Mail(
             app.getString(R.string.st_mail_support_sender),
             app.getString(R.string.st_mail_support_subject),
@@ -21,7 +21,7 @@ object Templates {
         return mail
     }
 
-    fun termsUrl(app: App): String {
+    fun termsUrl(): String {
         val url = app.getString(R.string.st_open_terms_weblink)
         return url
     }

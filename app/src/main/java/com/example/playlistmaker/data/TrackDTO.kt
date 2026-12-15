@@ -7,7 +7,7 @@ import com.example.playlistmaker.domain.HistoryUseCase
 import com.example.playlistmaker.domain.SearchResult
 import com.example.playlistmaker.domain.Track
 import com.example.playlistmaker.domain.TracksUseCase
-import com.example.playlistmaker.misc.Utils
+import com.google.gson.Gson
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -59,14 +59,17 @@ data class TrackDTO  (
 }
 
 
-class HistoryController(val prefs: SharedPreferences) : HistoryUseCase {
+class HistoryController(
+    val prefs: SharedPreferences,
+    val gson: Gson
+) : HistoryUseCase {
 
     override fun history(): ArrayList<Track> {
         val json = prefs.getString(PrefsKeys.KEY_TRACKS_HISTORY, null)
         val res = if (json.isNullOrEmpty()) {
             arrayListOf()
         }  else {
-            Utils.gson.fromJson(json, Array<TrackDTO>::class.java)
+            gson.fromJson(json, Array<TrackDTO>::class.java)
                 .map { it.asTrack() }
                 .toCollection(ArrayList())
         }
@@ -79,7 +82,7 @@ class HistoryController(val prefs: SharedPreferences) : HistoryUseCase {
 
     override fun save(tracks: ArrayList<Track>) {
         val tracksDTO = tracks.map { TrackDTO.fromTrack(it) }.toCollection(ArrayList())
-        val json = Utils.gson.toJson(tracksDTO)
+        val json = gson.toJson(tracksDTO)
         prefs.edit {
             putString(PrefsKeys.KEY_TRACKS_HISTORY, json)
         }
@@ -109,7 +112,7 @@ class HistoryController(val prefs: SharedPreferences) : HistoryUseCase {
     }
 }
 
-class TracksController : TracksUseCase {
+class TracksController(val repo: ITunesRepo) : TracksUseCase {
 
     override suspend fun search(term: String): SearchResult {
         val r: SearchResult = try {
@@ -126,7 +129,7 @@ class TracksController : TracksUseCase {
     }
 
     private fun searchReal(term: String): SearchResult {
-        val r = Network.search(term)
+        val r = repo.search(term)
         var status: SearchResult.SearchResultStatus
         var tracks: ArrayList<Track>
 
