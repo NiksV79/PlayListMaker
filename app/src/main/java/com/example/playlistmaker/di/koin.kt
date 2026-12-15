@@ -2,6 +2,7 @@ package com.example.playlistmaker.di
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.media.MediaPlayer
 import com.example.playlistmaker.App
 import com.example.playlistmaker.data.ExternalNavigator
 import com.example.playlistmaker.data.HistoryController
@@ -59,11 +60,13 @@ val koinMain = module {
 
     single<HistoryUseCase> { HistoryController(get(),get()) }
     single<TracksUseCase> { TracksController(get()) }
+
+    factory<MediaPlayer> { MediaPlayer() }
 }
 
 val koinUi = module {
     viewModel { SettingsViewModel(get(), get()) }
     viewModel { MainViewModel(get()) }
     viewModel { SearchViewModel(get(), get(), get()) }
-    viewModel { PlayerViewModel(get()) }
+    viewModel { PlayerViewModel(get(),get()) }
 }

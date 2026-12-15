@@ -3,6 +3,7 @@ package com.example.playlistmaker.ui
 import android.media.MediaPlayer
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
@@ -27,10 +28,9 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
-class PlayerViewModel(val app: App) : ViewModel() {
+class PlayerViewModel(val app: App, val mediaPlayer:MediaPlayer) : ViewModel() {
 
     enum class States { INIT, PREPARED, ERROR, PLAYING, PAUSED }
-    private val mediaPlayer = MediaPlayer()
     private var tickerJob: Job? = null
 
     data class State(
@@ -52,6 +52,7 @@ class PlayerViewModel(val app: App) : ViewModel() {
 
         _state.value = State(track,States.INIT,app.getString(R.string.lpl_loading_text))
 
+        mediaPlayer.reset()
         mediaPlayer.setOnPreparedListener { onPrepared() }
         mediaPlayer.setOnCompletionListener { onComplete() }
         mediaPlayer.setOnErrorListener { _, what, extra -> onError(what,extra) }
@@ -60,6 +61,7 @@ class PlayerViewModel(val app: App) : ViewModel() {
             mediaPlayer.setDataSource(track.previewUrl)
             mediaPlayer.prepareAsync()
         } catch (e: Exception) {
+            Log.e(TAG, "setTrack(): $e", )
             _state.value = _state.value?.copy(
                 state = States.ERROR,
                 text = app.getString(R.string.pl_mp_error,e.toString()))
@@ -145,6 +147,7 @@ class PlayerViewModel(val app: App) : ViewModel() {
     }
 
     companion object {
+        const val TAG = "PlayerViewModel"
         const val TICK_INTERVAL = 250L
     }
 }
