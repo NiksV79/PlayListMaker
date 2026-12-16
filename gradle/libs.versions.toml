@@ -17,6 +17,7 @@ glide = "4.14.2"
 retrofit = "3.0.0"
 gson = "2.14.0"
 roomKtx = "2.8.5"
+koin = "3.5.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -38,12 +39,10 @@ androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-
 androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
 glide = { group  = "com.github.bumptech.glide", name = "glide", version.ref = "glide"}
 glide-compiler = { group  = "com.github.bumptech.glide", name = "compiler", version.ref = "glide"}
-
 retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
 retrofit-converter-gson = { group = "com.squareup.retrofit2", name = "converter-gson", version.ref = "retrofit" }
-
-gson = { group = "com.google.code.gson", name = "gson", version.ref = "gson" }
-androidx-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "roomKtx" }
+gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
+koin-android = { module = "io.insert-koin:koin-android", version.ref = "koin" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

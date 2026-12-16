@@ -3,19 +3,21 @@ package com.example.playlistmaker.data
 import com.example.playlistmaker.App
 import com.example.playlistmaker.domain.SharingInteractor
 
-class SharingLauncher(val app: App) : SharingInteractor {
-    val externalNavigator = ExternalNavigator(app)
+class SharingLauncher(
+    val app: App,
+    val externalNavigator: ExternalNavigator,
+    val templates: Templates) : SharingInteractor {
 
     override fun shareApp() {
-        externalNavigator.share(Templates.ShareAppLink(app))
+        externalNavigator.share(templates.ShareAppLink())
     }
 
     override fun mailSupport() {
-        externalNavigator.mail(Templates.mailSupport(app))
+        externalNavigator.mail(templates.mailSupport())
     }
 
     override fun openTerms() {
-        externalNavigator.openTerms(Templates.termsUrl(app))
+        externalNavigator.openTerms(templates.termsUrl())
     }
 
 }

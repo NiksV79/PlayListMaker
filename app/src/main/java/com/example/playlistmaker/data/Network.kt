@@ -1,20 +1,13 @@
 package com.example.playlistmaker.data
 
 import retrofit2.Call
-import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.GET
 import retrofit2.http.Query
 
-object Network {
-    private val retrofit = Retrofit.Builder()
-        .baseUrl(ITunesApiConfig.URL)
-        .addConverterFactory(GsonConverterFactory.create())
-        .build()
-    private val iTunesService = retrofit.create(ITunesApi::class.java)
+class ITunesRepo(private val api: ITunesApi) {
 
     fun search(term: String) : ITunesResponseSongs {
-        val r = iTunesService.search(term).execute()
+        val r = api.search(term).execute()
         if (r.body() != null) {
             val body = r.body()
             return body!!.apply {
