@@ -21,6 +21,8 @@ import com.example.playlistmaker.domain.SettingsInteractor
 import com.example.playlistmaker.domain.SharingInteractor
 import com.example.playlistmaker.domain.TracksUseCase
 import com.example.playlistmaker.ui.MainViewModel
+import com.example.playlistmaker.ui.MtFavoritesFragmentViewModel
+import com.example.playlistmaker.ui.MtPlaylistsFragmentViewModel
 import com.example.playlistmaker.ui.PlayerViewModel
 import com.example.playlistmaker.ui.SearchViewModel
 import com.example.playlistmaker.ui.SettingsViewModel
@@ -69,4 +71,6 @@ val koinUi = module {
     viewModel { MainViewModel(get()) }
     viewModel { SearchViewModel(get(), get(), get()) }
     viewModel { PlayerViewModel(get(),get()) }
+    viewModel { MtFavoritesFragmentViewModel() }
+    viewModel { MtPlaylistsFragmentViewModel() }
 }

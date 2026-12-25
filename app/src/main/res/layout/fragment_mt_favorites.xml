@@ -1,0 +1,30 @@
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/mt_fv_nodata_img"
+        style="@style/mt_fv_nodata_img"
+        android:contentDescription="@string/mt_fv_nodata"
+        app:srcCompat="@drawable/ic_nodata"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/mt_fv_nodata_text"
+        style="@style/mt_fv_nodata_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/mt_fv_nodata"
+        app:layout_constraintTop_toBottomOf="@id/mt_fv_nodata_img"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+

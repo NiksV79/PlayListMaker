@@ -1,0 +1,12 @@
+<!-- Используется для TabLayout - цвет не важен задается через TabLayout.tabIndicatorColor -->
+<inset
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:insetLeft="16dp"
+    android:insetRight="16dp">
+    <shape android:shape="rectangle">
+        <size android:height="2dp" />
+        <corners android:radius="1dp" />
+        <solid tools:color="@color/red" />
+    </shape>
+</inset>
