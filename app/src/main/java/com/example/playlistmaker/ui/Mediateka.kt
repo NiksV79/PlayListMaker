@@ -11,6 +11,7 @@ import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModel
 import androidx.viewpager2.adapter.FragmentStateAdapter
+import com.example.playlistmaker.R
 import com.example.playlistmaker.databinding.ActivityMediatekaBinding
 import com.example.playlistmaker.databinding.FragmentMtFavoritesBinding
 import com.example.playlistmaker.databinding.FragmentMtPlaylistsBinding
@@ -37,8 +38,8 @@ class MediatekaActivity : AppCompatActivity() {
 
         tabMediator = TabLayoutMediator(binding.mtTab, binding.mtPager) { tab, position ->
             when(position) {
-                0 -> tab.text = "Избранные треки"
-                1 -> tab.text = "Плейлисты"
+                0 -> tab.text = getString(R.string.mt_favorites)
+                1 -> tab.text = getString(R.string.mt_playlists)
             }
         }
         tabMediator.attach()

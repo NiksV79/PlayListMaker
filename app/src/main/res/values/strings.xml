@@ -38,8 +38,9 @@
     <string name="pl_mp_error">Ошибка контента %1$s</string>
 
     <!-- Mediateka / Favorites -->
+    <string name="mt_playlists">Плейлисты</string>
+    <string name="mt_favorites">Избранные треки</string>
     <string name="mt_fv_nodata">Ваша медиатека пуста</string>
     <string name="mt_pl_nodata">Вы не создали \nни одного плейлиста</string>
     <string name="mt_pl_new_btn">Новый плейлист</string>
-
 </resources>
