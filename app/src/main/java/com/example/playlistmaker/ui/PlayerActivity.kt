@@ -61,7 +61,7 @@ class PlayerViewModel(val app: App, val mediaPlayer:MediaPlayer) : ViewModel() {
             mediaPlayer.setDataSource(track.previewUrl)
             mediaPlayer.prepareAsync()
         } catch (e: Exception) {
-            Log.e(TAG, "setTrack(): $e", )
+            Log.e(TAG, "setTrack(): $e")
             _state.value = _state.value?.copy(
                 state = States.ERROR,
                 text = app.getString(R.string.pl_mp_error,e.toString()))
